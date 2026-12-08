@@ -14,7 +14,7 @@ export default async function Page() {
     const user = await createUser({
         name: clerkUser.fullName,
         email,
-        clerk_id : clerkUser.id
+        clerkId : clerkUser.id
     });
 
     redirect("/dashboard");

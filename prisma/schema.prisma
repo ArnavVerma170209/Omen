@@ -12,19 +12,78 @@ datasource db {
   provider = "postgresql"
 }
 
-model User {
-  id    Int     @id @default(autoincrement())
-  clerk_id String @unique
-  email String  @unique
-  name  String?
-  posts Post[]
+enum FormStatus {
+  DRAFT
+  PUBLISHED
+  ARCHIVED
 }
 
-model Post {
-  id        Int     @id @default(autoincrement())
-  title     String
-  content   String?
-  published Boolean @default(false)
-  author    User    @relation(fields: [authorId], references: [id])
-  authorId  Int
+model User {
+  id           String        @id @default(cuid())
+  clerkId      String        @unique
+  name         String?
+  email        String        @unique
+
+  forms        Form[]
+  subscription Subscription?
+
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+}
+
+model Subscription {
+  id        String   @id @default(cuid())
+  userId    String   @unique
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+model Form {
+  id              String        @id @default(cuid())
+  creatorId       String
+  creator         User           @relation(fields: [creatorId], references: [id])
+
+  name            String
+  slug            String         @unique
+  customDomain    String?        @unique
+  coverImg        String?
+  status FormStatus @default(DRAFT)
+
+  versions        FormVersion[]
+  currentVersionId String?
+  currentVersion  FormVersion?   @relation("CurrentVersion",fields: [currentVersionId],references: [id],onDelete: SetNull)
+
+  createdAt       DateTime       @default(now())
+  updatedAt       DateTime       @updatedAt
+
+  @@index([creatorId, updatedAt])
+}
+
+model FormVersion {
+  id             String     @id @default(cuid())
+  formId         String
+  form           Form       @relation(fields: [formId], references: [id], onDelete: Cascade)
+
+  versionNumber  Int
+  structure      Json
+
+  currentFor     Form[]     @relation("CurrentVersion")
+  responses      Response[]
+
+  createdAt      DateTime   @default(now())
+  publishedAt DateTime?
+
+  @@unique([formId, versionNumber])
+}
+
+model Response {
+  id          String      @id @default(cuid())
+  versionId   String
+  version     FormVersion @relation(fields: [versionId], references: [id])
+
+  answers     Json
+  submittedAt DateTime    @default(now())
+
+  @@index([versionId, submittedAt])
 }

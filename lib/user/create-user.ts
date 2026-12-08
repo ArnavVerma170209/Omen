@@ -4,7 +4,7 @@ import { Prisma } from "@/app/generated/prisma/client";
 async function createUser(user: Prisma.UserCreateInput) {
   return await prisma.user.upsert({
     where: {
-      clerk_id: user.clerk_id,
+      clerkId: user.clerkId,
     },
 
     update: {
@@ -13,7 +13,7 @@ async function createUser(user: Prisma.UserCreateInput) {
     },
 
     create: {
-      clerk_id: user.clerk_id,
+      clerkId: user.clerkId,
       name: user.name,
       email: user.email,
     },
