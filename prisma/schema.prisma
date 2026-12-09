@@ -51,7 +51,7 @@ model Form {
   status FormStatus @default(DRAFT)
 
   versions        FormVersion[]
-  currentVersionId String?
+  currentVersionId String? @default("1")
   currentVersion  FormVersion?   @relation("CurrentVersion",fields: [currentVersionId],references: [id],onDelete: SetNull)
 
   createdAt       DateTime       @default(now())
@@ -74,7 +74,7 @@ model FormVersion {
   createdAt      DateTime   @default(now())
   publishedAt DateTime?
 
-  @@unique([formId, versionNumber])
+  @@unique([formId, versionNumber]) 
 }
 
 model Response {
