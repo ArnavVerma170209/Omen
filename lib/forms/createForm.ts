@@ -1,6 +1,6 @@
 "use server"
 
-import createFormSchema from "@/lib/schemas/createForm"
+import createFormSchema from "@/lib/form-schema/createForm"
 import { currentUser } from "@clerk/nextjs/server";
 import * as z from "zod";
 import { prisma } from "../prisma";

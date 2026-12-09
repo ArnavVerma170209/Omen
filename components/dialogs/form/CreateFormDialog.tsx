@@ -8,7 +8,7 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog"
 
-import createFormSchema from "@/lib/schemas/createForm"
+import createFormSchema from "@/lib/form-schema/createForm"
 import { Plus } from "lucide-react"
 import z from "zod"
 import { useForm } from "react-hook-form"
