@@ -6,7 +6,7 @@ import { RiTeamFill, RiTeamLine } from '@remixicon/react';
 import CreateFormDialog from '../dialogs/form/CreateFormDialog';
 const DashboardNavbar = () => {
   return (
-    <div className='w-full h-16.5 gap-x-2 flex items-center justify-between border-b border-b-mist-800 mx-4'>
+    <div className='w-full h-16.5 gap-x-2 flex items-center justify-between px-4'>
         <DynamicBreadcrumb /> 
        <div>
 
