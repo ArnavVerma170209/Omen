@@ -1,4 +1,4 @@
-import { createContext, ReactNode, useRef } from "react";
+import { createContext, ReactNode, useState } from "react";
 import { createFormEditorStore } from "./form-editor.store";
 
 type FormEditorProviderProps = {
@@ -12,16 +12,10 @@ export const FormEditorContext = createContext<ReturnType<
 export function FormEditorProvider({
   children,
 }: FormEditorProviderProps) {
-  const storeRef = useRef<ReturnType<
-    typeof createFormEditorStore
-  > | null>(null);
-
-  if (!storeRef.current) {
-    storeRef.current = createFormEditorStore();
-  }
+  const [store] = useState(() => createFormEditorStore());
 
   return (
-    <FormEditorContext.Provider value={storeRef.current}>
+    <FormEditorContext.Provider value={store}>
       {children}
     </FormEditorContext.Provider>
   );

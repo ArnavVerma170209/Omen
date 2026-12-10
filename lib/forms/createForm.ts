@@ -36,7 +36,11 @@ async function createForm(data: z.infer<typeof createFormSchema>) {
       data: {
         formId: newForm.id,
         versionNumber: 1,
-        structure: [],
+        structure: {
+          title: data.title,
+          description: "",
+          fields: [],
+        },
       },
     });
 

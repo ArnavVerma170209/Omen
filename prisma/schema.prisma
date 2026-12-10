@@ -42,16 +42,15 @@ model Subscription {
 model Form {
   id              String        @id @default(cuid())
   creatorId       String
-  creator         User           @relation(fields: [creatorId], references: [id])
+  creator         User           @relation(fields: [creatorId], references: [id], onDelete: Cascade)
 
   name            String
   slug            String         @unique
   customDomain    String?        @unique
   coverImg        String?
   status FormStatus @default(DRAFT)
-
   versions        FormVersion[]
-  currentVersionId String? @default("1")
+  currentVersionId String?
   currentVersion  FormVersion?   @relation("CurrentVersion",fields: [currentVersionId],references: [id],onDelete: SetNull)
 
   createdAt       DateTime       @default(now())

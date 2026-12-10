@@ -22,9 +22,9 @@ export const FormFieldSchema = z.discriminatedUnion("type", [
 ])
 
 export const FormSchema = z.object({
-    title : z.string(),
-    description : z.string(),
-    fields : z.array(FormFieldSchema)
+    title: z.string().trim().min(1).max(200),
+    description: z.string().trim().max(1000).default(""),
+    fields: z.array(FormFieldSchema).max(500)
 })
 
 export type FormField = z.infer<typeof FormFieldSchema>;
