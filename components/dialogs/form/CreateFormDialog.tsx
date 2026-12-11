@@ -3,6 +3,7 @@
 import {
   Dialog,
   DialogContent,
+  DialogDescription,
   DialogHeader,
   DialogTitle,
   DialogTrigger,
@@ -61,43 +62,55 @@ const CreateFormDialog = () => {
         Create New Form
       </DialogTrigger>
 
-      <DialogContent className="bg-mist-900 text-mist-100">
-        <DialogHeader>
-          <DialogTitle>Fill in the form details</DialogTitle>
+      <DialogContent className="gap-0 overflow-hidden rounded-2xl border border-white/10 bg-[#071b1c] p-0 text-mist-100 shadow-2xl shadow-black/40 sm:max-w-lg">
+        <DialogHeader className="border-b border-white/10 px-6 py-5">
+          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-teal-300">
+            New project
+          </p>
+          <DialogTitle className="text-xl font-semibold tracking-tight text-white">
+            Create a form
+          </DialogTitle>
+          <DialogDescription className="text-sm leading-5 text-mist-200/60">
+            Start with a name. You can add questions and customize it next.
+          </DialogDescription>
         </DialogHeader>
 
-        <div className="mt-8">
-          <form onSubmit={handleSubmit(onSubmit)}>
+        <form onSubmit={handleSubmit(onSubmit)} className="space-y-6 px-6 py-6">
+          <Field className="gap-2">
+            <FieldLabel
+              className="text-sm font-medium text-mist-100"
+              htmlFor="input-field-title"
+            >
+              Form title
+            </FieldLabel>
+            <Input
+              className="h-11 rounded-lg border-white/10 bg-white/[0.04] px-3 text-white shadow-none placeholder:text-mist-200/35 focus-visible:border-teal-400 focus-visible:ring-2 focus-visible:ring-teal-400/20"
+              {...register("title")}
+              id="input-field-title"
+              type="text"
+              placeholder="e.g. Customer feedback"
+              disabled={pending}
+              aria-invalid={Boolean(errors.title)}
+              aria-describedby="form-title-help"
+            />
+            <FieldDescription
+              id="form-title-help"
+              className={errors.title ? "text-rose-300" : "text-mist-200/45"}
+            >
+              {errors.title?.message || "Give your form a clear, memorable name."}
+            </FieldDescription>
+          </Field>
 
-            <Field>
-              <FieldLabel className="text-mist-100/60" htmlFor="input-field-title">
-                Form Title
-              </FieldLabel>
-
-              <Input
-                className="ring-0 border border-mist-800 active:ring-0"
-                {...register("title")}
-                id="input-field-title"
-                type="text"
-                placeholder="Untitled 1"
-                disabled={pending}
-              />
-
-              <FieldDescription>
-                {errors.title?.message}
-              </FieldDescription>
-            </Field>
-
+          <div className="flex justify-end border-t border-white/10 pt-5">
             <Button
               disabled={pending}
-              className="mt-8"
+              className="h-10 rounded-md bg-teal-500 px-4 font-semibold text-[#001215] hover:bg-teal-400"
               type="submit"
             >
-              {pending ? "Creating..." : "Submit"}
+              {pending ? "Creating..." : "Create form"}
             </Button>
-
-          </form>
-        </div>
+          </div>
+        </form>
       </DialogContent>
     </Dialog>
   )

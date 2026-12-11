@@ -40,12 +40,15 @@ export default function FormCard({ form }: FormCardProps) {
   const responseCount = form.currentVersion?._count.responses ?? 0
 
   return (
-    <article className="group relative overflow-hidden rounded-xl border border-white/10 bg-white/[0.03] transition-colors hover:border-teal-400/40 hover:bg-white/[0.06]">
-      <Link href={`/forms/${form.slug}`} className="block">
+    <article className="group relative overflow-hidden rounded-2xl border border-white/10 bg-white/[0.025] shadow-[0_8px_24px_rgba(0,0,0,0.12)] transition duration-200 hover:-translate-y-0.5 hover:border-teal-300/30 hover:bg-white/[0.045]">
+      <Link
+        href={`/forms/${form.slug}`}
+        className="block rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-teal-300"
+      >
         <div
           role="img"
           aria-label={`${form.name} cover`}
-          className="relative h-28 bg-cover bg-center"
+          className="relative h-32 bg-cover bg-center"
           style={
             form.coverImg
               ? { backgroundImage: `url("${form.coverImg}")` }
@@ -55,17 +58,17 @@ export default function FormCard({ form }: FormCardProps) {
                 }
           }
         >
-          <div className="absolute inset-0 bg-black/20" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#001215]/65 via-black/10 to-black/15" />
           <span
-            className={`absolute right-3 top-3 rounded-full px-3 py-1 text-xs font-medium ${statusStyles[form.status]}`}
+            className={`absolute right-3 top-3 rounded-full border border-white/10 px-3 py-1 text-xs font-medium backdrop-blur ${statusStyles[form.status]}`}
           >
             <span aria-hidden="true" className="mr-1.5">●</span>
             {form.status.charAt(0) + form.status.slice(1).toLowerCase()}
           </span>
         </div>
 
-        <div className="p-3">
-          <h2 className="min-w-0 truncate font-semibold text-mist-100 group-hover:text-white">
+        <div className="p-4">
+          <h2 className="min-w-0 truncate font-semibold text-mist-100 transition-colors group-hover:text-white">
             {form.name}
           </h2>
           <p className="mt-1 line-clamp-2 min-h-10 text-sm text-muted-foreground">

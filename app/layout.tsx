@@ -1,10 +1,16 @@
 import { ClerkProvider } from "@clerk/nextjs";
 import type { Metadata } from "next";
-import { Geist, Geist_Mono, Space_Grotesk } from "next/font/google";
+import { Big_Shoulders, Geist, Geist_Mono, Space_Grotesk } from "next/font/google";
 import "./globals.css";
 import { cn } from "@/lib/utils";
 
 const spaceGrotesk = Space_Grotesk({subsets:['latin'],variable:'--font-sans'});
+const bigShouldersDisplay = Big_Shoulders({
+  weight: "variable",
+  subsets: ["latin"],
+  variable: "--font-big-shoulders-display",
+  axes: ["opsz"],
+});
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -25,7 +31,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={cn("h-full", "antialiased", geistSans.variable, geistMono.variable, "font-sans", spaceGrotesk.variable)}
+      className={cn("h-full", "antialiased", geistSans.variable, geistMono.variable, bigShouldersDisplay.variable, "font-sans", spaceGrotesk.variable)}
     >
       <body className="min-h-full flex flex-col">
        <ClerkProvider

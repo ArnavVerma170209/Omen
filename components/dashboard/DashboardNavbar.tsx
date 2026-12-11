@@ -1,19 +1,11 @@
-import React from 'react'
-import { Button } from '../ui/button'
-import { Camera, Eye, Plus } from 'lucide-react'; 
 import DynamicBreadcrumb from '../MyBreadcrumb';
-import { RiTeamFill, RiTeamLine } from '@remixicon/react';
 import CreateFormDialog from '../dialogs/form/CreateFormDialog';
 const DashboardNavbar = () => {
   return (
-    <div className='w-full h-16.5 gap-x-2 flex items-center justify-between px-4'>
+    <header className='sticky top-0 z-20 flex h-16 shrink-0 items-center justify-between gap-x-2 border-b border-white/10 bg-[#001215]/95 px-4 backdrop-blur sm:px-6'>
         <DynamicBreadcrumb /> 
-       <div>
-
         <CreateFormDialog />
-       </div>
-
-    </div>  
+    </header>
   )
 }
 

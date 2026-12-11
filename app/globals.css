@@ -137,6 +137,15 @@
   scrollbar-width: thin;
 }
 
+.dashboard-page {
+  font-family: Futura, "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+.dashboard-display {
+  font-family: var(--font-big-shoulders-display), Futura, sans-serif;
+  font-weight: 700;
+}
+
 .dashboard-scrollbar::-webkit-scrollbar {
   width: 8px;
   height: 8px;
