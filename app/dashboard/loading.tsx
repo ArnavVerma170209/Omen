@@ -1,9 +1,3 @@
-import React from 'react'
+import PageLoader from '@/components/PageLoader'
 
-const loading = () => {
-  return (
-    <div>loading</div>
-  )
-}
-
-export default loading
+export default PageLoader

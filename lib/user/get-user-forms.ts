@@ -20,6 +20,10 @@ async function getUserForms(clerkId: string, take?: number) {
       currentVersion: {
         select: {
           structure: true,
+        },
+      },
+      versions: {
+        select: {
           _count: {
             select: { responses: true },
           },

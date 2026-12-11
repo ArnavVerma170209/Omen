@@ -1,16 +1,28 @@
 import { createStore } from "zustand";
 import { FormField } from "../form-schema/types";
+import {
+  DEFAULT_FORM_THEME,
+  FieldAppearance,
+  FormTheme,
+} from "../form-schema/appearance.schema";
 
 type FormEditorState = {
   formId: string;
+  versionId: string;
   title: string;
+  description: string;
+  theme: FormTheme;
   fields: FormField[];
   selectedFieldId: string | null;
   isDirty: boolean;
 };
 
 type FormEditorActions = {
+  setVersionId: (versionId: string) => void;
   setTitle: (title: string) => void;
+  setDescription: (description: string) => void;
+  updateTheme: (theme: Partial<FormTheme>) => void;
+  setFieldAppearance: (id: string, appearance: FieldAppearance) => void;
 
   addField: (field: FormField) => void;
 
@@ -21,9 +33,12 @@ type FormEditorActions = {
   selectField: (id: string | null) => void;
 
   loadForm: (form: {
-  id: string;
-  title: string;
-  fields: FormField[];
+    id: string;
+    versionId: string;
+    title: string;
+    description: string;
+    theme: FormTheme;
+    fields: FormField[];
   }) => void;
 
   reorderFields: (activeId : string, overId : string) => void;
@@ -43,15 +58,69 @@ export const createFormEditorStore = () =>
   createStore<FormEditorStore>((set) => ({
     // Initial state
     formId: "",
+    versionId: "",
     title: "Untitled Form",
+    description: "",
+    theme: { ...DEFAULT_FORM_THEME },
     fields: [],
     selectedFieldId: null,
     isDirty: false,
 
     // Actions
+    setVersionId: (versionId) => set({ versionId }),
+
     setTitle: (title) => {
       set((state) =>
         state.title === title ? {} : { title, isDirty: true }
+      );
+    },
+
+    updateTheme: (updates) => {
+      set((state) => {
+        const theme = { ...state.theme, ...updates };
+        const hasChanged =
+          theme.backgroundColor !== state.theme.backgroundColor ||
+          theme.surfaceColor !== state.theme.surfaceColor ||
+          theme.textColor !== state.theme.textColor ||
+          theme.accentColor !== state.theme.accentColor;
+
+        return hasChanged ? { theme, isDirty: true } : {};
+      });
+    },
+
+    setFieldAppearance: (id, appearance) => {
+      set((state) => {
+        const field = state.fields.find((item) => item.id === id);
+        if (!field) return {};
+
+        const nextAppearance = {
+          backgroundColor: appearance.backgroundColor ?? null,
+          textColor: appearance.textColor ?? null,
+        };
+        const currentAppearance = {
+          backgroundColor: field.appearance?.backgroundColor ?? null,
+          textColor: field.appearance?.textColor ?? null,
+        };
+
+        if (
+          currentAppearance.backgroundColor === nextAppearance.backgroundColor &&
+          currentAppearance.textColor === nextAppearance.textColor
+        ) {
+          return {};
+        }
+
+        return {
+          fields: state.fields.map((item) =>
+            item.id === id ? { ...item, appearance: nextAppearance } : item
+          ),
+          isDirty: true,
+        };
+      });
+    },
+
+    setDescription: (description) => {
+      set((state) =>
+        state.description === description ? {} : { description, isDirty: true }
       );
     },
 
@@ -102,7 +171,10 @@ export const createFormEditorStore = () =>
     loadForm: (form) => {
       set({
         formId: form.id,
+        versionId: form.versionId,
         title: form.title,
+        description: form.description,
+        theme: form.theme,
         fields: form.fields,
         selectedFieldId: null,
         isDirty: false,
@@ -174,7 +246,10 @@ export const createFormEditorStore = () =>
     resetEditor: () => {
       set({
         formId: "",
+        versionId: "",
         title: "Untitled Form",
+        description: "",
+        theme: { ...DEFAULT_FORM_THEME },
         fields: [],
         selectedFieldId: null,
         isDirty: false,

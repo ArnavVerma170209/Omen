@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { FieldAppearanceSchema } from "../appearance.schema";
 
 export const ShortTextSchema = z.object({
   id: z.string(),
@@ -8,6 +9,7 @@ export const ShortTextSchema = z.object({
   required: z.boolean(),
   isHidden: z.boolean(),
   placeholder: z.string().trim().max(500).optional(),
+  appearance: FieldAppearanceSchema.optional(),
 
   settings: z.object({
     minLength: z.number().int().min(0).max(10000).optional(),

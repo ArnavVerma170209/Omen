@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { FieldAppearanceSchema } from "../appearance.schema";
 
 const OptionSchema = z.object({
   id: z.string().trim().min(1),
@@ -13,6 +14,7 @@ export const CheckboxSchema = z.object({
   required: z.boolean(),
   isHidden: z.boolean(),
   placeholder: z.string().trim().max(500).optional(),
+  appearance: FieldAppearanceSchema.optional(),
 
   settings: z.object({
     options: z.array(OptionSchema).min(1).max(200)

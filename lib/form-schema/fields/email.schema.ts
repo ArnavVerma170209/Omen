@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { FieldAppearanceSchema } from "../appearance.schema";
 
 export const EmailSchema = z.object({
   id: z.string(),
@@ -8,5 +9,6 @@ export const EmailSchema = z.object({
   required: z.boolean(),
   isHidden: z.boolean(),
   placeholder: z.string().trim().max(500).optional(),
+  appearance: FieldAppearanceSchema.optional(),
   settings: z.object({})
 });

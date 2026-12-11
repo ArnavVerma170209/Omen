@@ -1,3 +1,4 @@
+"use client"
 import { createContext, ReactNode, useState } from "react";
 import { createFormEditorStore } from "./form-editor.store";
 

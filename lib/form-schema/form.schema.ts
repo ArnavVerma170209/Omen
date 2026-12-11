@@ -8,6 +8,7 @@ import { CheckboxSchema } from "./fields/checkbox.schema";
 import { DropdownSchema } from "./fields/dropdown.schema";
 import { DateSchema } from "./fields/date.schema";
 import { RatingSchema } from "./fields/rating.schema";
+import { DEFAULT_FORM_THEME, FormThemeSchema } from "./appearance.schema";
 
 export const FormFieldSchema = z.discriminatedUnion("type", [
     ShortTextSchema,
@@ -24,6 +25,7 @@ export const FormFieldSchema = z.discriminatedUnion("type", [
 export const FormSchema = z.object({
     title: z.string().trim().min(1).max(200),
     description: z.string().trim().max(1000).default(""),
+    theme: FormThemeSchema.default(DEFAULT_FORM_THEME),
     fields: z.array(FormFieldSchema).max(500)
 })
 

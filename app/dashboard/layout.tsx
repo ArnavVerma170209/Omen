@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
 import DashboardSidebar from "@/components/dashboard/DashboardSidebar";
 import { TooltipProvider } from "@/components/ui/tooltip";
+import PageLoader from "@/components/PageLoader";
 
 async function AuthGuard({
   children,
@@ -25,7 +26,7 @@ export default function DashboardLayout({
   children: React.ReactNode;
 }) {
   return (
-    <Suspense fallback={<div>Loading dashboard...</div>}>
+    <Suspense fallback={<PageLoader />}>
       <AuthGuard>
     
       <main>
