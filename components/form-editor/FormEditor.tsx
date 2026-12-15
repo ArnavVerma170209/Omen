@@ -6,6 +6,13 @@ import {
   FormSchema,
   type FormSchemaType,
 } from "@/lib/form-schema/form.schema";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
 import { useFormEditor } from "@/lib/stores/use-form-editor";
 import saveForm from "@/lib/forms/saveForm";
 import publishForm from "@/lib/forms/publishForm";
@@ -63,6 +70,8 @@ export default function FormEditor({
     useState<FormEditorPanel | null>("customize");
   const [status, setStatus] = useState(initialStatus);
   const [isPending, startTransition] = useTransition();
+  const [publishDialogOpen, setPublishDialogOpen] = useState(false);
+  const [publishedUrl, setPublishedUrl] = useState("");
   const [saveError, setSaveError] = useState<{
     formId: string;
     message: string;
@@ -122,6 +131,8 @@ export default function FormEditor({
       }
 
       setStatus(result.status);
+      setPublishedUrl(`${window.location.origin}/r/${slug}`);
+      setPublishDialogOpen(true);
       router.refresh();
     });
   };
@@ -147,6 +158,24 @@ export default function FormEditor({
 
   return (
     <main className="flex h-dvh w-full flex-col overflow-hidden bg-slate-50 text-slate-900">
+      <Dialog open={publishDialogOpen} onOpenChange={setPublishDialogOpen}>
+        <DialogContent className="gap-0 sm:max-w-lg">
+          <DialogHeader>
+            <DialogTitle>Form published</DialogTitle>
+            <DialogDescription>
+              Your form is live. Share this public URL:
+            </DialogDescription>
+          </DialogHeader>
+          <a
+            href={publishedUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-4 break-all rounded-md bg-muted px-3 py-2 text-sm text-foreground underline underline-offset-4"
+          >
+            {publishedUrl}
+          </a>
+        </DialogContent>
+      </Dialog>
       <FormEditorNavbar
         title={title}
         slug={slug}
