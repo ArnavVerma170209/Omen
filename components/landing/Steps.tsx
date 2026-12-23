@@ -1,4 +1,5 @@
 import AuthActions from "./AuthActions";
+import { geistPixel } from "@/lib/fonts";
 
 const steps = [
   {
@@ -29,7 +30,9 @@ export default function Steps() {
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#a5f2d5]">
             A simple flow
           </p>
-          <h2 className="mt-5 max-w-md text-4xl font-semibold leading-[1.05] tracking-[-0.06em] sm:text-5xl">
+          <h2
+            className={`${geistPixel.className} mt-5 max-w-md text-4xl leading-[1.05] tracking-[-0.06em] sm:text-5xl`}
+          >
             Your next good idea starts with a question.
           </h2>
           <p className="mt-5 max-w-md text-sm leading-7 text-[#a9beb6]">
@@ -50,7 +53,7 @@ export default function Steps() {
                 {step.number}
               </span>
               <div>
-                <h3 className="text-lg font-semibold tracking-tight">
+                <h3 className={`${geistPixel.className} text-lg tracking-tight`}>
                   {step.title}
                 </h3>
                 <p className="mt-2 max-w-lg text-sm leading-6 text-[#a9beb6]">

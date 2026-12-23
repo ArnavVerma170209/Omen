@@ -13,14 +13,14 @@ export default function Header() {
         <Image src="/omen.svg" width={30} height={30} alt="" priority />
         <span className="text-xl font-semibold tracking-[-0.06em]">omen</span>
       </Link>
-      <nav className="hidden items-center gap-8 text-sm text-[#b3c7c0] md:flex">
+      {/* <nav className="hidden items-center gap-8 text-sm text-[#b3c7c0] md:flex">
         <a className="transition hover:text-white" href="#features">
           Why Omen
         </a>
         <a className="transition hover:text-white" href="#how-it-works">
           How it works
         </a>
-      </nav>
+      </nav> */}
       <AuthActions />
     </header>
   );

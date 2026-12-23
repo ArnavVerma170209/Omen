@@ -57,7 +57,7 @@ const CreateFormDialog = () => {
 
   return (
     <Dialog>
-      <DialogTrigger className="inline-flex items-center justify-center gap-2 rounded-xs bg-teal-700 px-3 py-2 text-sm font-medium text-white">
+      <DialogTrigger className="inline-flex items-center justify-center gap-2 rounded-xs  bg-teal-700 px-3 py-2 text-sm font-medium text-white">
         <Plus size={16} />
         Create New Form
       </DialogTrigger>

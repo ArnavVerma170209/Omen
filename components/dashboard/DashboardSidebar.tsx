@@ -14,6 +14,7 @@ import {
   Settings,
 } from "lucide-react"
 import Link from "next/link"
+import { geistPixel } from "@/lib/fonts"
 import getUserForms from "@/lib/user/get-user-forms"
 import { Button } from "../ui/button"
 
@@ -28,11 +29,11 @@ const DashboardSidebar = async () => {
   const recentForms = await getUserForms(user.id, 4)
 
   return (
-    <aside className="sticky top-0 flex h-dvh w-16 shrink-0 flex-col justify-between overflow-hidden border-r border-white/10 bg-[#001215] p-2 md:w-60 md:p-4">
+    <aside className="sticky top-0 flex h-dvh w-16 shrink-0 flex-col justify-between overflow-hidden border-r border-white/10 bg-[#000f12] p-2 md:w-60 md:p-4">
       <div className="flex items-center justify-center border-b border-white/10 pb-4 md:justify-start">
         <p
           aria-label="OMEN"
-          className="dashboard-display text-xl font-bold text-white md:text-2xl"
+          className={`${geistPixel.className} text-xl font-black text-white md:text-2xl`}
         >
           <span className="md:hidden">O</span>
           <span className="hidden md:inline">OMEN</span>

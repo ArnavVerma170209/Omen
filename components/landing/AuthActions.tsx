@@ -1,7 +1,7 @@
 "use client";
 
 import { Show, SignInButton, SignUpButton, UserButton } from "@clerk/nextjs";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight, User } from "lucide-react";
 import Link from "next/link";
 import { Suspense } from "react";
 
@@ -38,14 +38,14 @@ export default function AuthActions({ variant = "header" }: AuthActionsProps) {
             <button
               className={
                 isHero
-                  ? "group inline-flex items-center gap-2 rounded-full bg-[#a5f2d5] px-6 py-3 text-sm font-semibold text-[#06211f] transition hover:bg-[#c1ffe7]"
-                  : "group inline-flex items-center gap-2 rounded-full bg-[#a5f2d5] px-5 py-2.5 text-sm font-semibold text-[#06211f] transition hover:bg-[#c1ffe7]"
+                  ? "group inline-flex items-center gap-2 rounded-full bg-[#a5f2d5] px-6 py-2 text-sm font-semibold text-[#06211f] transition hover:bg-[#c1ffe7]"
+                  : "group inline-flex items-center gap-2 rounded-full bg-[#a5f2d5] px-5 py-2 text-sm font-semibold text-[#06211f] transition hover:bg-[#c1ffe7]"
               }
             >
               {isHero ? "Create your first form" : "Get started"}
-              <ArrowRight
+              <ArrowUpRight
                 size={16}
-                className="transition-transform group-hover:translate-x-0.5"
+                className="group-hover:rotate-45 transition-transform group-hover:translate-x-0.5"
                 aria-hidden="true"
               />
             </button>
@@ -56,12 +56,12 @@ export default function AuthActions({ variant = "header" }: AuthActionsProps) {
         <div className="flex items-center gap-4">
           <Link
             href="/dashboard"
-            className="inline-flex items-center gap-2 rounded-full bg-[#a5f2d5] px-5 py-2.5 text-sm font-semibold text-[#06211f] transition hover:bg-[#c1ffe7]"
+            className="inline-flex items-center gap-2 rounded-full bg-[#a5f2d5] px-5 py-2 text-sm font-semibold text-[#06211f] transition hover:bg-[#c1ffe7]"
           >
             Go to dashboard
             <ArrowRight size={16} aria-hidden="true" />
           </Link>
-          <UserButton />
+          {isHero ?  " " : <UserButton />} 
         </div>
       </Show>
     </Suspense>

@@ -1,4 +1,5 @@
 import { Globe2, Palette, Shapes } from "lucide-react";
+import { geistPixel } from "@/lib/fonts";
 
 const features = [
   {
@@ -32,7 +33,9 @@ export default function Features() {
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#39816d]">
             Less friction, more feeling
           </p>
-          <h2 className="max-w-3xl text-3xl font-semibold leading-tight tracking-[-0.055em] sm:text-5xl">
+          <h2
+            className={`${geistPixel.className} max-w-3xl text-3xl leading-tight tracking-[-0.055em] sm:text-5xl`}
+          >
             Everything you need to go from idea to answers.
           </h2>
         </div>
@@ -48,7 +51,7 @@ export default function Features() {
               <p className="mt-8 text-xs font-medium text-[#6d8d80]">
                 0{index + 1}
               </p>
-              <h3 className="mt-2 text-xl font-semibold tracking-tight">
+              <h3 className={`${geistPixel.className} mt-2 text-xl tracking-tight`}>
                 {title}
               </h3>
               <p className="mt-3 text-sm leading-6 text-[#65776f]">

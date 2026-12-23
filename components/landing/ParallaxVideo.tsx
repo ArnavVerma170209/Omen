@@ -50,7 +50,7 @@ export default function ParallaxVideo() {
         playsInline
         preload="metadata"
       >
-        <source src="/landing-bg.webm" type="video/webm" />
+        <source src="/landing-bg04.webm" type="video/webm" />
       </video>
     </div>
   );
